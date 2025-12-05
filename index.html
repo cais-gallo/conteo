@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Nuestra Historia de Amor 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --primary-light: #ff9ec0;
+            --secondary: #a78bfa;
+            --accent: #7dd3fc;
+            --light: #fdf2f8;
+            --dark: #4a044e;
+            --text: #333333;
+            --text-light: #666666;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0e7ff 100%);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Fondo animado */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 2rem;
+            animation: float 20s infinite linear;
+        }
+
+        /* Encabezado */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .title-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .title-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 6rem;
+            opacity: 0.1;
+            z-index: 1;
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sección de contadores */
+        .timers-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .timer-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 157, 0.1);
+        }
+
+        .timer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .timer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .timer-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .timer-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-date {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+            font-style: italic;
+        }
+
+        .date-value {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Memoria especial */
+        .special-memory {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(167, 139, 250, 0.1));
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-memory::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff6b9d' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .memory-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .memory-text {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+            color: var(--text);
+        }
+
+        .memory-date {
+            display: inline-block;
+            background: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+        }
+
+
+
+        .share-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .share-btn:active {
+            transform: translateY(0);
+        }
+
+        .share-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .share-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatUp 15s infinite linear;
+        }
+
+        /* Pie de página */
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .heart-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3rem;
+            }
+            
+            .title-bg {
+                font-size: 4rem;
+            }
+            
+            .timers-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-unit {
+                min-width: 70px;
+            }
+            
+            .time-value {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .timer-card {
+                padding: 1.5rem;
+            }
+            
+            .time-unit {
+                min-width: 60px;
+            }
+            
+            .time-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado -->
+    <div class="animated-bg" id="animated-bg"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+    
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <div class="title-container">
+                <h1 class="title">Nuestra Historia</h1>
+                <div class="title-bg">💕</div>
+            </div>
+            <p class="subtitle">Cada momento contigo es especial. Estos son algunos de nuestros recuerdos más preciados.</p>
+        </header>
+        
+        <!-- Sección de contadores -->
+        <section class="timers-section">
+            <!-- Contador de relación -->
+            <div class="timer-card">
+                <div class="timer-icon">💑</div>
+                <h2>Juntos desde</h2>
+                <div class="timer-display">
+                    <div class="time-unit">
+                        <span class="time-value" id="relationship-days">0</span>
+                        <span class="time-label">Días</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="relationship-hours">0</span>
+                        <span class="time-label">Horas</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="relationship-minutes">0</span>
+                        <span class="time-label">Minutos</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="relationship-seconds">0</span>
+                        <span class="time-label">Segundos</span>
+                    </div>
+                </div>
+                <p class="start-date">Desde el <span class="date-value" id="relationship-date">22 Noviembre 2025</span></p>
+            </div>
+            
+            <!-- Contador del primer beso -->
+            <div class="timer-card">
+                <div class="timer-icon">💋</div>
+                <h2>Nuestro primer beso</h2>
+                <div class="timer-display">
+                    <div class="time-unit">
+                        <span class="time-value" id="kiss-days">0</span>
+                        <span class="time-label">Días</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="kiss-hours">0</span>
+                        <span class="time-label">Horas</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="kiss-minutes">0</span>
+                        <span class="time-label">Minutos</span>
+                    </div>
+                </div>
+                <p class="start-date">Desde el <span class="date-value" id="kiss-date">27 Octubre 2025</span></p>
+            </div>
+            
+            <!-- Contador de la primera cita -->
+            <div class="timer-card">
+                <div class="timer-icon">🌹</div>
+                <h2>Nuestra primera cita</h2>
+                <div class="timer-display">
+                    <div class="time-unit">
+                        <span class="time-value" id="date-days">0</span>
+                        <span class="time-label">Días</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="date-hours">0</span>
+                        <span class="time-label">Horas</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="time-value" id="date-minutes">0</span>
+                        <span class="time-label">Minutos</span>
+                    </div>
+                </div>
+                <p class="start-date">Desde el <span class="date-value" id="date-date">20 Septiembre 2025</span></p>
+            </div>
+        </section>
+        
+        <!-- Memoria especial -->
+        <section class="special-memory">
+            <h2 class="memory-title">Mi Recuerdo Favorito</h2>
+            <p class="memory-text">El día que nos hicimos oficiales fue el más feliz de mi vida. Desde ese momento, cada día a tu lado ha sido una aventura llena de amor, risas y momentos inolvidables.</p>
+            <div class="memory-date">22 de Noviembre, 2025</div>
+        </section>
+        
+
+        
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p>Hecho con 💖 para la persona más especial de mi vida</p>
+            <div class="heart-signature">Para mi Yaz 💕</div>
+        </footer>
+    </div>
+
+    <script>
+        // Configuración de fechas importantes
+        const importantDates = {
+            relationship: new Date(2025, 10, 22, 10, 0, 0),   // 22 Noviembre 2025 (los meses van de 0 a 11)
+            firstKiss: new Date(2025, 9, 27, 18, 30, 0),      // 27 Octubre 2025
+            firstDate: new Date(2025, 8, 20, 19, 0, 0)        // 20 Septiembre 2025
+        };
+
+        // Formatear fecha para mostrar
+        function formatDate(date) {
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric'
+            };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        // Actualizar todos los contadores
+        function updateTimers() {
+            const now = new Date();
+            
+            // Contador de relación
+            updateTimer('relationship', now);
+            
+            // Contador del primer beso
+            updateTimer('firstKiss', now);
+            
+            // Contador de la primera cita
+            updateTimer('firstDate', now);
+        }
+
+        function updateTimer(type, now) {
+            const startDate = importantDates[type];
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // Actualizar visualización según el tipo
+            if (type === 'relationship') {
+                document.getElementById('relationship-days').textContent = days;
+                document.getElementById('relationship-hours').textContent = hours;
+                document.getElementById('relationship-minutes').textContent = minutes;
+                document.getElementById('relationship-seconds').textContent = seconds;
+                document.getElementById('relationship-date').textContent = formatDate(startDate);
+            } else if (type === 'firstKiss') {
+                document.getElementById('kiss-days').textContent = days;
+                document.getElementById('kiss-hours').textContent = hours;
+                document.getElementById('kiss-minutes').textContent = minutes;
+                document.getElementById('kiss-date').textContent = formatDate(startDate);
+            } else if (type === 'firstDate') {
+                document.getElementById('date-days').textContent = days;
+                document.getElementById('date-hours').textContent = hours;
+                document.getElementById('date-minutes').textContent = minutes;
+                document.getElementById('date-date').textContent = formatDate(startDate);
+            }
+        }
+
+
+
+        // Crear fondo animado
+        function createAnimatedBackground() {
+            const bgContainer = document.getElementById('animated-bg');
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💘', '💝', '💟'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                heart.style.animationDuration = (Math.random() * 30 + 20) + 's';
+                heart.style.opacity = Math.random() * 0.1 + 0.05;
+                bgContainer.appendChild(heart);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floating-hearts');
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 1 + 1.2) + 'rem';
+                heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Efecto de animación en tarjetas al pasar el ratón
+        function setupCardEffects() {
+            const cards = document.querySelectorAll('.timer-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.animation = 'pulse 1s infinite';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.animation = '';
+                });
+            });
+        }
+
+        // Inicializar todo cuando la página cargue
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar fechas (ya están configuradas arriba)
+            
+            // Actualizar contadores inmediatamente y luego cada segundo
+            updateTimers();
+            setInterval(updateTimers, 1000);
+            
+            // Crear efectos visuales
+            createAnimatedBackground();
+            createFloatingHearts();
+            setupCardEffects();
+            
+
+            
+            // Efecto especial para el título
+            const title = document.querySelector('.title');
+            setInterval(() => {
+                title.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    title.style.transform = 'scale(1)';
+                }, 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
